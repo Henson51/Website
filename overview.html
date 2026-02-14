@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CaliTech</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand">CaliTech</a>
+
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="devices.html">Devices</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Welcome User</h1>
+    </div>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="container">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="card1">
+            <article class="card">
+                <h3>Compliant</h3>
+                <p id="compliant-count">0</p>
+            </article>
+        </div>
+        <div class="card2">
+            <article class="card">
+                <h3>Due Soon</h3>
+                <p id="due-soon-count">0</p>
+            </article>
+        </div>
+        <div class="card3">
+            <article class="card">
+                <h3>Overdue</h3>
+                <p id="overdue-count">0</p>
+            </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <script>
+fetch("http://localhost:3000/api/overview")
+  .then(res => res.json())
+  .then(data => {
+      document.getElementById("compliant-count").textContent = data.compliant;
+      document.getElementById("due-soon-count").textContent = data.dueSoon;
+      document.getElementById("overdue-count").textContent = data.overdue;
+  })
+  .catch(err => console.error("Error fetching overview data:", err));
+</script>
+
+ 
+  </body>

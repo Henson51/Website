@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CaliTech</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand">CaliTech</a>
+
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="devices.html" class="active">Devices</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>My Devices</h1>
+    </div>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="container">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="card1">
+            <article class="card">
+            <h3>Compliant</h3>
+            <p>Number of instruments that are currrently within compliance.</p>
+            </article>
+        </div>
+        <div class="card2">
+            <article class="card">
+            <h3>Due Soon</h3>
+            <p>Number of instruments that are due soon.</p>
+        </div>
+        </article>
+        <div class="card3">
+            <article class="card">
+            <h3>Overdue</h3>
+            <p>Number of instruments that are overdue.</p>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<script>
+fetch("http://localhost:3000/api/devices")
+  .then(res => res.json())
+  .then(data => {
+      const list = document.getElementById("device-list");
+
+      data.forEach(device => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+              <h3>${device.name}</h3>
+              <p>Status: ${device.status}</p>
+          `;
+          list.appendChild(div);
+      });
+  });
+</script>
+
+  
+ 
+  </body>
